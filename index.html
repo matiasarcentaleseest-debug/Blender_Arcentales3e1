@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aula 3D: aprende los fundamentos del modelado tridimensional con Blender.">
+  <title>Aula 3D | Aprende Blender</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+ :root{--bg:#101419;--panel:#171e25;--panel2:#1d2630;--text:#f2f5f7;--muted:#9aa8b3;--line:#303c47;--accent:#45d6b5;--accent2:#8b7cff;--warm:#ffbd69;--shadow:0 22px 60px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.55}body.light{--bg:#f1f5f4;--panel:#fff;--panel2:#e8efed;--text:#18232a;--muted:#63737a;--line:#d5dfdc;--shadow:0 18px 50px #20352a12}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent);position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:10px;color:var(--text);font:700 17px "Space Grotesk";text-decoration:none;letter-spacing:1px}.brand-mark{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:var(--accent);color:#10221e;font-size:13px}.brand-light{color:var(--accent)}.main-nav{display:flex;gap:34px}.main-nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:700}.main-nav a:hover{color:var(--accent)}.top-actions{display:flex;gap:10px}.icon-btn,.menu-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);width:38px;height:38px;border-radius:11px;cursor:pointer;font-size:18px}.menu-btn{display:none}.hero{padding:80px 9% 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:540px;background:radial-gradient(ellipse at 75% 40%,#24463f55,transparent 43%)}.eyebrow{font:700 10px "Space Grotesk";letter-spacing:1.8px;color:var(--accent);margin-bottom:15px}.pulse{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--accent)}h1,h2,h3,p{margin-top:0}h1{font:700 clamp(44px,6vw,76px)/1.03 "Space Grotesk";letter-spacing:-3px;margin-bottom:22px}h1 span{color:var(--accent)}.hero-copy>p{max-width:510px;color:var(--muted);font-size:16px}.hero-buttons{display:flex;gap:12px;margin:28px 0 42px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:13px 19px;border-radius:10px;font-weight:700;font-size:12px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--accent);color:#10231e}.btn-quiet{border-color:var(--line);color:var(--text);background:var(--panel)}.hero-stats{display:flex;gap:32px}.hero-stats div{display:flex;flex-direction:column}.hero-stats strong{font:700 23px "Space Grotesk"}.hero-stats small{font-size:10px;color:var(--muted)}.hero-art{height:370px;position:relative;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #45d6b533;border-radius:50%;transform:rotate(-25deg)}.orbit-one{width:340px;height:180px}.orbit-two{width:260px;height:320px;transform:rotate(55deg);border-color:#8b7cff44}.cube-scene{width:230px;height:230px;position:relative;display:grid;place-items:center;perspective:700px}.cube{width:145px;height:145px;position:relative;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(38deg);animation:float 7s ease-in-out infinite}.cube-face{position:absolute;width:145px;height:145px;border:1px solid #b6fff0aa;background:linear-gradient(145deg,#45d6b5cc,#397d8a99);box-shadow:inset 0 0 35px #d7fff233}.front{transform:translateZ(72px)}.back{transform:rotateY(180deg) translateZ(72px)}.right{transform:rotateY(90deg) translateZ(72px);background:#8b7cffbb}.left{transform:rotateY(-90deg) translateZ(72px)}.top{transform:rotateX(90deg) translateZ(72px);background:#a6f3d8cc}.bottom{transform:rotateX(-90deg) translateZ(72px)}.axis{position:absolute;font:700 12px "Space Grotesk"}.axis-x{right:10px;bottom:28px;color:#ff7b83}.axis-y{left:18px;bottom:56px;color:var(--accent)}.axis-z{top:12px;left:50%;color:#9b8dff}.art-caption{position:absolute;bottom:0;letter-spacing:1.5px;font-size:9px;color:var(--muted)}.art-caption span{color:var(--accent);margin-right:12px}@keyframes float{50%{transform:translateY(-12px) rotateX(-18deg) rotateY(55deg)}}.path-strip{margin:0 9%;padding:22px 28px;background:var(--panel);border:1px solid var(--line);border-radius:15px;display:flex;align-items:center;justify-content:center;gap:22px}.path-step{display:flex;align-items:center;gap:12px}.path-step>span{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--panel2);color:var(--muted);font:700 12px "Space Grotesk"}.path-step.active>span{background:var(--accent);color:#10231e}.path-step div{display:flex;flex-direction:column}.path-step b{font-size:12px}.path-step small{color:var(--muted);font-size:10px}.path-line{width:55px;height:1px;background:var(--line)}.section{padding:90px 9% 25px}.section-heading,.quiz-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px}.section-heading h2,.quiz-heading h2,.references h2{font:700 clamp(27px,3vw,38px) "Space Grotesk";letter-spacing:-1px;margin-bottom:8px}.section-heading p,.quiz-heading p{color:var(--muted);font-size:13px;margin-bottom:0}.progress-card{width:230px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.progress-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:9px}.progress-top b{color:var(--accent)}.progress-track,.quiz-progress{height:5px;background:var(--panel2);border-radius:9px;overflow:hidden}.progress-track span,.quiz-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}.progress-card small{display:block;color:var(--muted);font-size:9px;margin-top:8px}.learning-layout{display:grid;grid-template-columns:265px 1fr;gap:18px}.topic-list{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px;max-height:650px;overflow:auto}.topic{width:100%;display:flex;align-items:center;gap:10px;padding:11px 9px;border:0;border-radius:8px;background:transparent;color:var(--muted);text-align:left;font:600 11px "DM Sans";cursor:pointer}.topic span{font:700 9px "Space Grotesk";color:#73818b}.topic i{margin-left:auto;font-style:normal;opacity:0}.topic:hover,.topic.active{background:var(--panel2);color:var(--text)}.topic.active{box-shadow:inset 3px 0 var(--accent)}.topic.active span{color:var(--accent)}.topic.active i{opacity:1;color:var(--accent)}.lesson-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:27px}.lesson-meta{display:flex;gap:13px;align-items:center;color:var(--muted);font:700 9px "Space Grotesk";letter-spacing:1px}.tag{background:#45d6b51a;color:var(--accent);padding:6px 9px;border-radius:5px}.lesson-card h3{font:700 27px "Space Grotesk";margin:18px 0 8px}.lesson-card>p{color:var(--muted);font-size:13px;max-width:780px}.lesson-visual{height:155px;background:#101b20;border:1px solid #314a4b;border-radius:10px;position:relative;overflow:hidden;display:grid;place-items:center;margin:20px 0}.visual-grid{position:absolute;inset:0;background-image:linear-gradient(#45d6b511 1px,transparent 1px),linear-gradient(90deg,#45d6b511 1px,transparent 1px);background-size:22px 22px;transform:perspective(180px) rotateX(30deg) scale(1.4)}.visual-cube{width:60px;height:60px;transform:rotate(30deg) skew(-8deg);background:linear-gradient(135deg,#8b7cff,#45d6b5);box-shadow:15px 15px 0 #285a57,0 0 35px #45d6b566;z-index:1}.visual-label{position:absolute;right:14px;bottom:12px;color:#7eaaa2;font:9px "Space Grotesk";letter-spacing:1px}.key-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.key-points>div{display:flex;gap:10px;padding:13px;background:var(--panel2);border-radius:9px}.key-points>div>span{color:var(--accent);font:700 10px "Space Grotesk"}.key-points p{margin:0;display:flex;flex-direction:column;gap:4px}.key-points b{font-size:10px}.key-points small{font-size:9px;color:var(--muted);line-height:1.5}.lesson-footer{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}.read-check{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}input[type=checkbox]{accent-color:var(--accent)}.lesson-arrows{display:flex;gap:8px}.round-btn{width:33px;height:33px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}.round-btn:hover{border-color:var(--accent);color:var(--accent)}.practice-section{padding-top:95px}.module-chip{font:700 9px "Space Grotesk";letter-spacing:1px;color:var(--accent);border:1px solid #45d6b544;border-radius:30px;padding:9px 13px}.lab-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}.lab-controls,.lab-stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}.lab-intro{display:flex;gap:12px;align-items:center;margin-bottom:25px}.mini-icon{width:37px;height:37px;display:grid;place-items:center;background:#45d6b51a;color:var(--accent);border-radius:10px;font-size:20px}.lab-intro div{display:flex;flex-direction:column}.lab-intro b{font-size:13px}.lab-intro small{color:var(--muted);font-size:10px}.control-group{margin:19px 0}.control-group label{display:flex;justify-content:space-between;font-size:11px;font-weight:600}.control-group output{color:var(--accent);font-family:"Space Grotesk"}.control-group input{width:100%;accent-color:var(--accent);margin-top:10px}.lab-actions{display:flex;align-items:center;gap:13px;margin-top:25px}.lab-actions .btn{padding:11px 14px}.lab-actions span{font-size:10px;color:var(--muted)}.lab-stage{min-height:365px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#243d3b 0%,#131c22 68%)}.stage-top,.stage-bottom{position:absolute;left:22px;right:22px;display:flex;justify-content:space-between;color:#9ab0b0;font:9px "Space Grotesk";letter-spacing:1px}.stage-top{top:20px}.stage-top span:last-child{color:var(--accent)}.stage-top i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:5px}.stage-floor{position:absolute;width:80%;height:100px;bottom:43px;left:10%;background-image:linear-gradient(#45d6b522 1px,transparent 1px),linear-gradient(90deg,#45d6b522 1px,transparent 1px);background-size:25px 25px;transform:perspective(180px) rotateX(55deg);transform-origin:bottom}.demo-object{position:absolute;width:95px;height:95px;left:50%;top:48%;transform:translate(-50%,-50%);transform-style:preserve-3d;transition:transform .15s}.demo-face{position:absolute;width:95px;height:95px;border:1px solid #c7fff0aa}.face-front{background:linear-gradient(135deg,#45d6b5,#267c79);transform:translateZ(47px)}.face-side{background:#8b7cff;transform:rotateY(90deg) translateZ(47px)}.face-top{background:#a9f5dc;transform:rotateX(90deg) translateZ(47px)}.stage-axis{position:absolute;right:25px;bottom:70px;display:flex;gap:8px;font:700 10px "Space Grotesk"}.stage-axis span:nth-child(1){color:#ff7b83}.stage-axis span:nth-child(2){color:var(--accent)}.stage-axis span:nth-child(3){color:#a99aff}.stage-bottom{bottom:18px}.tip-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 18px;margin-top:13px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:10px}.tip-row>b{color:var(--muted)}.tip-row span{background:var(--panel2);padding:5px 9px;border-radius:5px;color:var(--accent);font-weight:700}.tip-row small{margin-left:auto;color:var(--muted)}.tutorial-section{padding-top:90px}.tutorial-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.tutorial-step{position:relative;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:210px}.tutorial-step>span{position:absolute;right:16px;top:14px;color:var(--accent);font:700 11px "Space Grotesk"}.step-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--panel2);color:var(--accent);font-size:20px;margin-bottom:17px}.tutorial-step h3{font:600 14px "Space Grotesk";margin-bottom:8px}.tutorial-step p{font-size:10px;color:var(--muted);min-height:48px}.tutorial-step small{font:700 8px "Space Grotesk";letter-spacing:1px;color:#7f9299}.notice{font-size:10px;color:var(--warm);margin:14px 0 0}.quiz-section{padding-top:95px;padding-bottom:90px}.quiz-score{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 22px;display:flex;flex-direction:column;min-width:100px}.quiz-score span{font:700 9px "Space Grotesk";color:var(--muted);letter-spacing:1px}.quiz-score strong{font:700 28px "Space Grotesk";color:var(--accent)}.quiz-score strong small{font-size:12px;color:var(--muted)}.quiz-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:25px}.quiz-top{display:flex;align-items:center;gap:20px;margin-bottom:22px;font:700 9px "Space Grotesk";letter-spacing:1px;color:var(--accent)}.quiz-progress{width:150px}.question{padding:17px 0;border-top:1px solid var(--line)}.question h3{font:600 14px "Space Grotesk";margin-bottom:13px}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.option{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:11px;cursor:pointer}.option:hover{border-color:var(--accent);color:var(--text)}.option input{accent-color:var(--accent)}.quiz-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid var(--line)}.quiz-bottom>span{font-size:10px;color:var(--muted)}.result-card{margin-top:15px;padding:22px;border:1px solid var(--accent);border-radius:13px;background:var(--panel)}.result-card h3{font:700 23px "Space Grotesk";color:var(--accent);margin-bottom:5px}.result-card p{font-size:12px;color:var(--muted)}.review-item{font-size:11px;padding:9px 0;border-top:1px solid var(--line)}.correct{color:var(--accent)}.incorrect{color:#ff8c8c}.result-card button{margin-top:14px}.references{padding:45px 9%;background:var(--panel2);display:flex;justify-content:space-between;gap:30px}.references h2{font-size:27px}.references p{font-size:11px;color:var(--muted);max-width:450px}.reference-links{display:flex;flex-direction:column;gap:9px;min-width:240px;font-size:11px}.reference-links b{margin-bottom:4px}.reference-links a{color:var(--accent);text-decoration:none}footer{padding:22px 9%;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}footer .brand{font-size:13px}footer .brand-mark{width:29px;height:29px}.hidden{display:none!important}
+@media(max-width:900px){.hero{padding-left:6%;padding-right:6%}.section{padding-left:6%;padding-right:6%}.path-strip{margin:0 6%}.learning-layout{grid-template-columns:220px 1fr}.key-points{grid-template-columns:1fr}.tutorial-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.topbar{padding:0 5%;height:65px}.main-nav{display:none;position:absolute;top:64px;left:0;right:0;padding:18px 5%;background:var(--panel);border-bottom:1px solid var(--line);flex-direction:column;gap:15px}.main-nav.open{display:flex}.menu-btn{display:block}.hero{grid-template-columns:1fr;padding:55px 6% 45px;gap:5px}.hero-art{height:260px;order:-1}.cube{transform:scale(.8) rotateX(-25deg) rotateY(38deg)}h1{font-size:52px}.hero-stats{gap:20px}.path-strip{margin:0 5%;padding:15px;gap:8px}.path-step{gap:6px}.path-step>span{width:29px;height:29px}.path-step small{display:none}.path-step b{font-size:10px}.path-line{width:15px}.section{padding:65px 5% 15px}.section-heading,.quiz-heading{align-items:flex-start;flex-direction:column}.progress-card{width:100%}.learning-layout,.lab-grid{grid-template-columns:1fr}.topic-list{display:grid;grid-template-columns:repeat(2,1fr);max-height:260px}.topic{font-size:10px}.lesson-card{padding:18px}.lesson-card h3{font-size:23px}.key-points{grid-template-columns:1fr}.module-chip{align-self:flex-start}.lab-stage{min-height:310px}.tip-row small{margin-left:0;width:100%}.tutorial-grid{grid-template-columns:1fr 1fr}.tutorial-step{padding:15px}.options{grid-template-columns:1fr}.quiz-card{padding:17px}.quiz-bottom{align-items:flex-start;flex-direction:column;gap:14px}.references{padding:35px 5%;flex-direction:column}footer{padding:20px 5%;gap:10px;flex-wrap:wrap}footer>span:last-child{width:100%}}
+@media(max-width:390px){.tutorial-grid{grid-template-columns:1fr}.path-strip{gap:5px}.path-step b{font-size:9px}.path-line{width:8px}}
+
+/* CAPA VISUAL EXTRA: estados, profundidad, accesibilidad y microinteracciones */
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#10231e}
+body{background-image:radial-gradient(ellipse at 8% 15%,#45d6b50b,transparent 30%),radial-gradient(ellipse at 92% 65%,#8b7cff0a,transparent 28%)}
+.topbar{box-shadow:0 8px 30px #0002}
+.brand-mark{box-shadow:0 0 0 4px #45d6b51c,0 8px 22px #45d6b522}
+.main-nav a{position:relative;padding:8px 0;transition:color .2s}
+.main-nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:width .2s}
+.main-nav a:hover::after{width:100%}
+.hero-copy{animation:rise-in .65s ease both}
+.hero-art{animation:rise-in .8s .1s ease both}
+@keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.btn-primary{box-shadow:0 8px 24px #45d6b522}
+.btn-primary:hover{box-shadow:0 12px 30px #45d6b544;filter:saturate(1.12)}
+.btn-quiet:hover,.icon-btn:hover,.round-btn:hover{background:var(--panel2);transform:translateY(-2px)}
+.path-step{transition:transform .2s}
+.path-step:hover{transform:translateY(-3px)}
+.topic{transition:background .18s,color .18s,transform .18s}
+.topic:hover{transform:translateX(3px)}
+.lesson-card{position:relative;overflow:hidden}
+.lesson-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),transparent)}
+.lesson-visual{box-shadow:inset 0 0 45px #45d6b510}
+.key-points>div{border:1px solid transparent;transition:border-color .2s,transform .2s}
+.key-points>div:hover{border-color:#45d6b555;transform:translateY(-3px)}
+.read-check{cursor:pointer}
+.read-check input{width:16px;height:16px}
+.control-group input{cursor:pointer}
+.lab-controls{background:linear-gradient(145deg,var(--panel),var(--panel2))}
+.lab-stage{box-shadow:inset 0 0 70px #45d6b50b}
+.demo-object{filter:drop-shadow(0 18px 15px #0008)}
+.tutorial-step{overflow:hidden;transition:transform .2s,border-color .2s}
+.tutorial-step:hover{transform:translateY(-5px);border-color:#45d6b577}
+.tutorial-step::after{content:"";position:absolute;width:90px;height:90px;right:-45px;bottom:-50px;border-radius:50%;background:#45d6b510}
+.step-icon{font-size:23px}
+.option{transition:background .18s,border-color .18s,color .18s}
+.option:has(input:checked){border-color:var(--accent);background:#45d6b514;color:var(--text);box-shadow:inset 3px 0 var(--accent)}
+.option input{width:15px;height:15px;cursor:pointer}
+.question{border-radius:9px;padding-left:12px;padding-right:12px;transition:background .2s}
+.question.needs-answer{background:#ffbd6910;outline:1px solid #ffbd6977}
+.quiz-bottom .btn{min-width:190px}
+.result-card{box-shadow:0 14px 35px #45d6b511;animation:rise-in .35s ease}
+.result-heading{display:flex;align-items:center;gap:14px;margin-bottom:15px}
+.result-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:#45d6b51c;color:var(--accent);font-size:22px}
+.result-heading h3{margin:0}
+.result-heading p{margin:3px 0 0}
+.review-item{display:flex;flex-direction:column;gap:3px}
+.review-item small{color:var(--muted);padding-left:4px}
+.references{position:relative;overflow:hidden}
+.references::after{content:"3D";position:absolute;right:8%;bottom:-65px;font:700 190px "Space Grotesk";color:var(--text);opacity:.025;pointer-events:none}
+.reference-links a:hover{text-decoration:underline;color:var(--text)}
+footer .brand:hover{opacity:.8}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#52646a;border:2px solid var(--bg);border-radius:20px}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:8;width:42px;height:42px;border:1px solid #45d6b577;border-radius:13px;background:var(--panel);color:var(--accent);font-size:22px;cursor:pointer;box-shadow:0 8px 24px #0004;transition:transform .2s,background .2s}
+.back-top:hover{transform:translateY(-4px);background:var(--panel2)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:650px){.main-nav{box-shadow:0 18px 30px #0004}.hero-copy{animation:none}.hero-art{animation:none}.quiz-bottom .btn{width:100%}.result-heading{align-items:flex-start}}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Aula 3D, inicio">
+      <span class="brand-mark">3D</span>
+      <span>AULA<span class="brand-light">.LAB</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#aprender">Aprender</a>
+      <a href="#practicar">Practicar</a>
+      <a href="#evaluar">Evaluar</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar tema">☼</button>
+      <button class="menu-btn" id="menuToggle" type="button" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> RUTA DE APRENDIZAJE · DIBUJO TÉCNICO</div>
+        <h1>Tu primera<br><span>experiencia 3D.</span></h1>
+        <p>Descubre Blender desde cero. Aprende a moverte en el espacio tridimensional, conoce sus herramientas y crea tus primeros modelos.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#aprender">Comenzar recorrido <span>↗</span></a>
+          <a class="btn btn-quiet" href="#practicar">Ir al laboratorio</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>14</strong><small>temas esenciales</small></div>
+          <div><strong>01</strong><small>laboratorio interactivo</small></div>
+          <div><strong>10</strong><small>preguntas de práctica</small></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración abstracta de un cubo tridimensional">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="cube-scene">
+          <div class="cube">
+            <div class="cube-face front"></div><div class="cube-face back"></div>
+            <div class="cube-face right"></div><div class="cube-face left"></div>
+            <div class="cube-face top"></div><div class="cube-face bottom"></div>
+          </div>
+          <span class="axis axis-x">X</span><span class="axis axis-y">Y</span><span class="axis axis-z">Z</span>
+        </div>
+        <div class="art-caption"><span>FIG. 01</span> ESPACIO TRIDIMENSIONAL</div>
+      </div>
+    </section>
+
+    <section class="path-strip">
+      <div class="path-step active"><span>01</span><div><b>Aprender</b><small>Explora los conceptos</small></div></div>
+      <div class="path-line"></div>
+      <div class="path-step"><span>02</span><div><b>Practicar</b><small>Experimenta en el simulador</small></div></div>
+      <div class="path-line"></div>
+      <div class="path-step"><span>03</span><div><b>Evaluar</b><small>Comprueba lo aprendido</small></div></div>
+    </section>
+
+    <section class="section" id="aprender">
+      <div class="section-heading">
+        <div><div class="eyebrow">MÓDULO 01 / CONTENIDO</div><h2>Explora los fundamentos</h2><p>Selecciona un tema para consultar su explicación y los conceptos más importantes.</p></div>
+        <div class="progress-card"><div class="progress-top"><span>Tu recorrido</span><b id="progressLabel">0 / 14</b></div><div class="progress-track"><span id="progressBar"></span></div><small>Marca cada tema cuando termines de revisarlo.</small></div>
+      </div>
+      <div class="learning-layout">
+        <aside class="topic-list" id="topicList" aria-label="Temas de aprendizaje">
+          <button class="topic active" data-topic="0"><span>01</span> Introducción a Blender <i>↗</i></button>
+          <button class="topic" data-topic="1"><span>02</span> Interfaz de Blender <i>↗</i></button>
+          <button class="topic" data-topic="2"><span>03</span> Navegación 3D <i>↗</i></button>
+          <button class="topic" data-topic="3"><span>04</span> Ejes y coordenadas <i>↗</i></button>
+          <button class="topic" data-topic="4"><span>05</span> Objetos básicos <i>↗</i></button>
+          <button class="topic" data-topic="5"><span>06</span> Transformaciones <i>↗</i></button>
+          <button class="topic" data-topic="6"><span>07</span> Modos de trabajo <i>↗</i></button>
+          <button class="topic" data-topic="7"><span>08</span> Componentes de una malla <i>↗</i></button>
+          <button class="topic" data-topic="8"><span>09</span> Atajos de teclado <i>↗</i></button>
+          <button class="topic" data-topic="9"><span>10</span> Primer modelado 3D <i>↗</i></button>
+          <button class="topic" data-topic="10"><span>11</span> Consejos de trabajo <i>↗</i></button>
+          <button class="topic" data-topic="11"><span>12</span> Aplicaciones del 3D <i>↗</i></button>
+          <button class="topic" data-topic="12"><span>13</span> Recursos de aprendizaje <i>↗</i></button>
+          <button class="topic" data-topic="13"><span>14</span> Glosario básico <i>↗</i></button>
+        </aside>
+        <article class="lesson-card">
+          <div class="lesson-meta"><span class="tag" id="lessonNumber">TEMA 01</span><span id="lessonCategory">CONCEPTOS INICIALES</span></div>
+          <h3 id="lessonTitle">¿Qué es Blender?</h3>
+          <p id="lessonText">Blender es un programa gratuito y de código abierto que permite crear contenido tridimensional. Con él se pueden modelar objetos, aplicar materiales, iluminar escenas, animar personajes y producir imágenes o videos.</p>
+          <div class="lesson-visual" id="lessonVisual">
+            <div class="visual-grid"></div><div class="visual-cube"><span></span></div><div class="visual-label">BLENDER / 3D WORKSPACE</div>
+          </div>
+          <div class="key-points" id="lessonPoints">
+            <div><span>01</span><p><b>Libre y multiplataforma</b><small>Se puede utilizar sin pagar licencia y funciona en distintos sistemas operativos.</small></p></div>
+            <div><span>02</span><p><b>Herramientas integradas</b><small>Reúne modelado, escultura, materiales, animación y renderizado.</small></p></div>
+            <div><span>03</span><p><b>Uso profesional y educativo</b><small>Se aplica en videojuegos, cine, arquitectura, diseño y aprendizaje.</small></p></div>
+          </div>
+          <div class="lesson-footer"><label class="read-check"><input type="checkbox" id="readCheck"> <span>He revisado este tema</span></label><div class="lesson-arrows"><button id="prevTopic" class="round-btn" aria-label="Tema anterior">←</button><button id="nextTopic" class="round-btn" aria-label="Tema siguiente">→</button></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section practice-section" id="practicar">
+      <div class="section-heading">
+        <div><div class="eyebrow">MÓDULO 02 / LABORATORIO</div><h2>Experimenta con un objeto</h2><p>Prueba las transformaciones básicas que se utilizan al modelar en Blender.</p></div>
+        <span class="module-chip">ACTIVIDAD INTERACTIVA</span>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-controls">
+          <div class="lab-intro"><span class="mini-icon">✳</span><div><b>Simulador de transformaciones</b><small>Modifica el objeto y observa el resultado.</small></div></div>
+          <div class="control-group"><label for="moveX">Mover en X <output id="moveXValue">0</output></label><input id="moveX" type="range" min="-80" max="80" value="0"></div>
+          <div class="control-group"><label for="moveY">Mover en Y <output id="moveYValue">0</output></label><input id="moveY" type="range" min="-80" max="80" value="0"></div>
+          <div class="control-group"><label for="rotate">Rotación <output id="rotateValue">0°</output></label><input id="rotate" type="range" min="0" max="360" value="0"></div>
+          <div class="control-group"><label for="scale">Escala <output id="scaleValue">1.0×</output></label><input id="scale" type="range" min="5" max="18" value="10"></div>
+          <div class="lab-actions"><button class="btn btn-primary" id="resetLab">Reiniciar objeto</button><span id="labFeedback">¡Prueba los controles!</span></div>
+        </div>
+        <div class="lab-stage">
+          <div class="stage-top"><span>VISTA DE OBJETO</span><span><i></i> SIMULACIÓN ACTIVA</span></div>
+          <div class="stage-floor"></div>
+          <div class="demo-object" id="demoObject"><div class="demo-face face-front"></div><div class="demo-face face-side"></div><div class="demo-face face-top"></div></div>
+          <div class="stage-axis"><span>X</span><span>Y</span><span>Z</span></div>
+          <div class="stage-bottom"><span>OBJETO: CUBO</span><span id="transformReadout">X 0 · Y 0 · R 0° · S 1.0</span></div>
+        </div>
+      </div>
+      <div class="tip-row"><b>Atajo en Blender:</b><span>G = mover</span><span>R = rotar</span><span>S = escalar</span><small>Este laboratorio es una simulación didáctica dentro de la página.</small></div>
+    </section>
+
+    <section class="section tutorial-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">MÓDULO 03 / GUÍA PRÁCTICA</div><h2>Tu primer modelo: una mesa sencilla</h2><p>Una secuencia básica para comprender cómo se construye un objeto a partir de formas simples.</p></div>
+      </div>
+      <div class="tutorial-grid">
+        <div class="tutorial-step"><span>01</span><div class="step-icon">▣</div><h3>Prepara la escena</h3><p>Abre Blender y conserva el cubo inicial. Selecciona el objeto en el área 3D.</p><small>CAPTURA PROPIA 01</small></div>
+        <div class="tutorial-step"><span>02</span><div class="step-icon">↔</div><h3>Forma la superficie</h3><p>Escala el cubo para convertirlo en una tabla ancha y delgada usando S.</p><small>CAPTURA PROPIA 02</small></div>
+        <div class="tutorial-step"><span>03</span><div class="step-icon">＋</div><h3>Añade las patas</h3><p>Agrega cuatro cubos, redúcelos y colócalos debajo de la superficie.</p><small>CAPTURA PROPIA 03</small></div>
+        <div class="tutorial-step"><span>04</span><div class="step-icon">◇</div><h3>Revisa el resultado</h3><p>Comprueba la posición de las piezas y guarda tu proyecto con un nombre claro.</p><small>CAPTURA PROPIA 04</small></div>
+      </div>
+      <p class="notice">Importante: reemplaza los espacios de captura por imágenes tomadas por ti durante el proceso real en Blender, como solicita la actividad.</p>
+    </section>
+
+    <section class="section quiz-section" id="evaluar">
+      <div class="quiz-heading"><div><div class="eyebrow">MÓDULO 04 / COMPROBACIÓN</div><h2>¿Qué tanto aprendiste?</h2><p>Responde las 10 preguntas. Al finalizar obtendrás una nota sobre 10 y podrás revisar tus errores.</p></div><div class="quiz-score"><span>NOTA</span><strong id="scorePreview">—<small>/10</small></strong></div></div>
+      <form id="quizForm" class="quiz-card">
+        <div class="quiz-top"><span id="questionCount">PREGUNTA 01 DE 10</span><div class="quiz-progress"><span id="quizProgress"></span></div></div>
+        <div id="questions"></div>
+        <div class="quiz-bottom"><span id="quizStatus">Responde todas las preguntas para calificar.</span><button class="btn btn-primary" type="submit">Finalizar evaluación ↗</button></div>
+      </form>
+      <div id="quizResult" class="result-card" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="references">
+      <div><div class="eyebrow">AULA 3D · CRÉDITOS</div><h2>Continúa explorando.</h2><p>Proyecto educativo elaborado para la asignatura de Dibujo Técnico · Tercero de Bachillerato.</p></div>
+      <div class="reference-links"><b>Fuentes de consulta</b><a href="https://www.blender.org/about/" target="_blank" rel="noopener">Blender — Acerca del programa ↗</a><a href="https://docs.blender.org/manual/es/latest/" target="_blank" rel="noopener">Manual oficial de Blender ↗</a><a href="https://www.blender.org/support/tutorials/" target="_blank" rel="noopener">Tutoriales oficiales ↗</a></div>
+    </section>
+  </main>
+  <button class="back-top" id="backTop" type="button" aria-label="Volver arriba">↑</button>
+  <footer><a class="brand" href="#inicio"><span class="brand-mark">3D</span><span>AULA<span class="brand-light">.LAB</span></span></a><span>Aprender · Practicar · Crear</span><span>© 2026 · Proyecto educativo</span></footer>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+  const topics = [
+    {title:"¿Qué es Blender?",cat:"CONCEPTOS INICIALES",text:"Blender es un programa gratuito y de código abierto que permite crear contenido tridimensional. Con él se pueden modelar objetos, aplicar materiales, iluminar escenas, animar personajes y producir imágenes o videos.",points:[["Libre y multiplataforma","Se puede utilizar sin pagar licencia y funciona en distintos sistemas operativos."],["Herramientas integradas","Reúne modelado, escultura, materiales, animación y renderizado."],["Uso profesional y educativo","Se aplica en videojuegos, cine, arquitectura, diseño y aprendizaje."]]},
+    {title:"Conoce la interfaz",cat:"ÁREAS DE TRABAJO",text:"La interfaz organiza las herramientas para facilitar el trabajo. El espacio 3D es el área principal donde se observan y manipulan los objetos. También existen la línea de tiempo, la jerarquía de escena, las propiedades y las barras de herramientas.",points:[["Vista 3D","Permite visualizar, seleccionar y editar los objetos."],["Outliner","Muestra la lista organizada de elementos de la escena."],["Propiedades","Contiene ajustes de objetos, materiales, render y escena."]]},
+    {title:"Navegación en el espacio 3D",cat:"CONTROL DE LA VISTA",text:"La navegación permite observar el modelo desde diferentes ángulos. Con el botón central del mouse se orbita la vista; con Shift y el botón central se desplaza; y con la rueda se acerca o aleja la cámara de trabajo.",points:[["Rotar","Mantén presionado el botón central y mueve el mouse."],["Desplazar","Mantén Shift y el botón central mientras mueves el mouse."],["Zoom","Utiliza la rueda del mouse para acercar o alejar."]]},
+    {title:"Ejes y coordenadas",cat:"ORIENTACIÓN ESPACIAL",text:"El espacio tridimensional utiliza tres ejes perpendiculares. X representa izquierda y derecha, Y representa adelante y atrás, y Z representa arriba y abajo. Las coordenadas indican la posición de cada elemento en la escena.",points:[["Eje X","Se representa habitualmente en rojo."],["Eje Y","Se representa habitualmente en verde."],["Eje Z","Se representa habitualmente en azul."]]},
+    {title:"Objetos geométricos básicos",cat:"FORMAS INICIALES",text:"Blender permite añadir mallas primitivas que sirven como punto de partida para crear modelos. Entre las más utilizadas están el cubo, la esfera, el cilindro, el cono, el plano y el toroide.",points:[["Cubo y esfera","Útiles para construir volúmenes y formas redondeadas."],["Cilindro y cono","Se utilizan en piezas circulares, columnas y objetos cónicos."],["Plano y toroide","El plano crea superficies y el toroide tiene forma de anillo."]]},
+    {title:"Transformaciones de objetos",cat:"MOVER · ROTAR · ESCALAR",text:"Las transformaciones modifican la posición, orientación o tamaño de un objeto. En Blender se pueden realizar desde los controles de la interfaz o mediante atajos de teclado.",points:[["Mover (G)","Cambia la ubicación del objeto en el espacio."],["Rotar (R)","Gira el objeto alrededor de un eje."],["Escalar (S)","Aumenta o reduce el tamaño del objeto."]]},
+    {title:"Modo Objeto y Modo Edición",cat:"FORMAS DE TRABAJO",text:"El Modo Objeto permite seleccionar y transformar objetos completos. El Modo Edición permite modificar la geometría que forma una malla, como sus vértices, aristas y caras. Se cambia entre ambos con la tecla Tab.",points:[["Modo Objeto","Trabaja con el objeto como una unidad."],["Modo Edición","Modifica partes de la geometría."],["Tecla Tab","Alterna entre los dos modos principales."]]},
+    {title:"Vértices, aristas y caras",cat:"ESTRUCTURA DE UNA MALLA",text:"Una malla está formada por elementos geométricos conectados. Los vértices son puntos, las aristas son líneas que unen vértices y las caras son superficies delimitadas por aristas.",points:[["Vértice","Punto que define una posición en la malla."],["Arista","Segmento que conecta dos vértices."],["Cara","Superficie formada por tres o más aristas."]]},
+    {title:"Atajos de teclado útiles",cat:"PRODUCTIVIDAD",text:"Los atajos permiten ejecutar acciones con rapidez. Es importante recordar que algunos comandos dependen del modo de trabajo y de la selección activa.",points:[["G · R · S","Mover, rotar y escalar."],["Tab · A","Cambiar de modo y seleccionar todos los elementos."],["X · Shift + A","Eliminar y abrir el menú de agregar."]]},
+    {title:"Primer modelado 3D",cat:"TUTORIAL GUIADO",text:"Para comenzar un modelo sencillo, añade una figura básica, ajusta su tamaño, posición y orientación, y combina otras formas cuando sea necesario. Una mesa, por ejemplo, puede construirse con cubos escalados para formar la superficie y las patas.",points:[["Planificar","Identifica las formas geométricas que componen el objeto."],["Construir","Añade y transforma cada pieza."],["Revisar","Comprueba proporciones, ubicación y guardado del archivo."]]},
+    {title:"Buenas prácticas al modelar",cat:"ORGANIZACIÓN",text:"Un proyecto ordenado es más fácil de editar. Conviene asignar nombres claros a los objetos, guardar versiones del archivo, mantener una vista cómoda y comprobar las dimensiones antes de finalizar.",points:[["Nombres claros","Facilitan localizar objetos en el Outliner."],["Guardar avances","Evita perder cambios importantes."],["Orden de escena","Agrupa y organiza los elementos relacionados."]]},
+    {title:"¿Dónde se utiliza el modelado 3D?",cat:"APLICACIONES",text:"El modelado tridimensional se utiliza en distintas áreas creativas y técnicas. Permite representar objetos y espacios antes de fabricarlos o incorporarlos a producciones digitales.",points:[["Videojuegos y cine","Creación de escenarios, personajes y objetos."],["Arquitectura","Visualización de edificios y espacios."],["Diseño de productos","Representación de prototipos y piezas."]]},
+    {title:"Recursos para seguir aprendiendo",cat:"APRENDIZAJE CONTINUO",text:"La práctica constante ayuda a dominar Blender. Se recomienda consultar la documentación oficial, seguir tutoriales para principiantes y repetir los ejercicios modificando las formas y sus proporciones.",points:[["Manual oficial","Explica las herramientas y sus opciones."],["Tutoriales","Muestran procesos completos paso a paso."],["Práctica personal","Permite aplicar lo aprendido en modelos propios."]]},
+    {title:"Glosario básico",cat:"VOCABULARIO 3D",text:"Al comenzar a trabajar en Blender aparecen términos frecuentes. Conocerlos ayuda a comprender las herramientas y las instrucciones de modelado.",points:[["Malla","Estructura geométrica de un objeto."],["Material","Define propiedades visuales como color y apariencia."],["Renderizado","Proceso de generar una imagen o animación final."]]}
+  ];
+
+  let currentTopic = 0;
+  const completedTopics = new Set();
+  const topicButtons = $$(".topic");
+
+  function updateProgress() {
+    const total = topics.length;
+    $("#progressLabel").textContent = `${completedTopics.size} / ${total}`;
+    $("#progressBar").style.width = `${completedTopics.size / total * 100}%`;
+  }
+
+  function showTopic(index) {
+    currentTopic = (index + topics.length) % topics.length;
+    const topic = topics[currentTopic];
+    $("#lessonNumber").textContent = `TEMA ${String(currentTopic + 1).padStart(2, "0")}`;
+    $("#lessonCategory").textContent = topic.cat;
+    $("#lessonTitle").textContent = topic.title;
+    $("#lessonText").textContent = topic.text;
+    $("#lessonPoints").innerHTML = topic.points.map((point, i) =>
+      `<div><span>${String(i + 1).padStart(2, "0")}</span><p><b>${point[0]}</b><small>${point[1]}</small></p></div>`
+    ).join("");
+    $("#readCheck").checked = completedTopics.has(currentTopic);
+    topicButtons.forEach((button, i) => {
+      button.classList.toggle("active", i === currentTopic);
+      button.setAttribute("aria-current", i === currentTopic ? "true" : "false");
+    });
+  }
+
+  topicButtons.forEach(button => button.addEventListener("click", () => {
+    showTopic(Number(button.dataset.topic));
+  }));
+  $("#prevTopic").addEventListener("click", () => showTopic(currentTopic - 1));
+  $("#nextTopic").addEventListener("click", () => showTopic(currentTopic + 1));
+  $("#readCheck").addEventListener("change", event => {
+    if (event.target.checked) completedTopics.add(currentTopic);
+    else completedTopics.delete(currentTopic);
+    updateProgress();
+  });
+
+  // Simulador de transformaciones: cada control actualiza el objeto y sus valores.
+  const transformIds = ["moveX", "moveY", "rotate", "scale"];
+  function updateSimulator() {
+    const x = Number($("#moveX").value);
+    const y = Number($("#moveY").value);
+    const rotation = Number($("#rotate").value);
+    const scale = Number($("#scale").value) / 10;
+    $("#moveXValue").textContent = x;
+    $("#moveYValue").textContent = y;
+    $("#rotateValue").textContent = `${rotation}°`;
+    $("#scaleValue").textContent = `${scale.toFixed(1)}×`;
+    $("#demoObject").style.transform =
+      `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotateX(-22deg) rotateY(${rotation + 35}deg) scale(${scale})`;
+    $("#transformReadout").textContent = `X ${x} · Y ${y} · R ${rotation}° · S ${scale.toFixed(1)}`;
+    $("#labFeedback").textContent = "Transformación aplicada al cubo.";
+  }
+  transformIds.forEach(id => $("#" + id).addEventListener("input", updateSimulator));
+  $("#resetLab").addEventListener("click", () => {
+    transformIds.forEach(id => { $("#" + id).value = id === "scale" ? 10 : 0; });
+    updateSimulator();
+    $("#labFeedback").textContent = "¡Listo! El cubo volvió a su posición inicial.";
+  });
+
+  // Cuestionario con validación, calificación y revisión de respuestas.
+  const questions = [
+    ["¿Qué es Blender?",["Un programa de modelado y creación 3D","Un procesador de texto","Un navegador web","Una hoja de cálculo"],0],
+    ["¿Qué área permite observar y manipular objetos?",["Outliner","Vista 3D","Línea de tiempo","Consola"],1],
+    ["¿Qué control del mouse permite orbitar la vista?",["Rueda hacia arriba","Botón derecho","Botón central presionado","Doble clic izquierdo"],2],
+    ["¿Qué eje representa la altura?",["X","Y","Z","Ninguno"],2],
+    ["¿Cuál de estos es un objeto básico de Blender?",["Cilindro","Párrafo","Diapositiva","Capa de texto"],0],
+    ["¿Qué tecla se utiliza para mover un objeto?",["R","G","S","Tab"],1],
+    ["¿Para qué sirve el Modo Edición?",["Cambiar el idioma","Modificar la geometría de la malla","Publicar el proyecto","Cerrar Blender"],1],
+    ["¿Qué es una arista?",["Un punto","Una superficie","Una línea que une vértices","Un material"],2],
+    ["¿Qué atajo alterna entre Modo Objeto y Modo Edición?",["Tab","Ctrl + S","F12","Esc"],0],
+    ["¿Qué significa renderizar?",["Borrar una malla","Cambiar de eje","Generar la imagen o animación final","Mover la vista"],2]
+  ];
+
+  function renderQuestions() {
+    $("#questions").innerHTML = questions.map((question, i) => `
+      <div class="question" id="question-${i}">
+        <h3>${String(i + 1).padStart(2, "0")}. ${question[0]}</h3>
+        <div class="options">${question[1].map((answer, j) => `
+          <label class="option">
+            <input type="radio" name="q${i}" value="${j}">
+            <span>${String.fromCharCode(65 + j)}. ${answer}</span>
+          </label>`).join("")}
+        </div>
+      </div>`).join("");
+  }
+
+  function updateQuizProgress() {
+    const answered = questions.filter((_, i) => $(`input[name="q${i}"]:checked`)).length;
+    $("#quizProgress").style.width = `${answered / questions.length * 100}%`;
+    $("#questionCount").textContent = `RESPONDIDAS ${String(answered).padStart(2, "0")} DE ${questions.length}`;
+    $("#quizStatus").textContent = `Has respondido ${answered} de ${questions.length} preguntas.`;
+  }
+
+  $("#quizForm").addEventListener("change", updateQuizProgress);
+  $("#quizForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const missingIndex = questions.findIndex((_, i) => !$(`input[name="q${i}"]:checked`));
+    if (missingIndex !== -1) {
+      $("#quizStatus").textContent = "Completa todas las preguntas antes de finalizar.";
+      $("#question-" + missingIndex).scrollIntoView({behavior: "smooth", block: "center"});
+      $("#question-" + missingIndex).classList.add("needs-answer");
+      return;
+    }
+
+    let score = 0;
+    const review = questions.map((question, i) => {
+      const selected = Number($(`input[name="q${i}"]:checked`).value);
+      const correct = selected === question[2];
+      if (correct) score++;
+      return `<div class="review-item ${correct ? "correct" : "incorrect"}">
+        ${correct ? "✓ Correcta" : "✗ Incorrecta"} · ${i + 1}. ${question[0]}
+        ${correct ? "" : `<small>Respuesta correcta: ${question[1][question[2]]}</small>`}
+      </div>`;
+    });
+    const message = score >= 9 ? "Excelente. Dominas los fundamentos de Blender."
+      : score >= 7 ? "Muy bien. Has comprendido los principales conceptos."
+      : score >= 5 ? "Debes reforzar algunos contenidos."
+      : "Revisa los contenidos y vuelve a intentarlo.";
+
+    $("#scorePreview").innerHTML = `${score.toFixed(1)}<small>/10</small>`;
+    $("#quizResult").hidden = false;
+    $("#quizResult").innerHTML = `
+      <div class="result-heading"><span class="result-icon">${score >= 7 ? "✓" : "↗"}</span>
+        <div><h3>Tu calificación: ${score.toFixed(1)} / 10</h3><p>${message} Aciertos: ${score} de 10.</p></div>
+      </div>
+      <h4>Revisión de respuestas</h4>${review.join("")}
+      <button class="btn btn-primary" id="retryQuiz" type="button">↻ Volver a intentar</button>`;
+    $("#quizResult").scrollIntoView({behavior: "smooth", block: "start"});
+    $("#retryQuiz").addEventListener("click", resetQuiz);
+  });
+
+  function resetQuiz() {
+    $("#quizForm").reset();
+    $("#quizResult").hidden = true;
+    $("#scorePreview").innerHTML = `—<small>/10</small>`;
+    $("#quizProgress").style.width = "0%";
+    $("#questionCount").textContent = "PREGUNTA 01 DE 10";
+    $("#quizStatus").textContent = "Responde todas las preguntas para calificar.";
+    $$(".question").forEach(question => question.classList.remove("needs-answer"));
+    $("#quizForm").scrollIntoView({behavior: "smooth", block: "center"});
+  }
+
+  // Tema claro/oscuro y menú móvil.
+  $("#themeToggle").addEventListener("click", () => {
+    const light = document.body.classList.toggle("light");
+    $("#themeToggle").textContent = light ? "☾" : "☼";
+    $("#themeToggle").setAttribute("aria-label", light ? "Activar tema oscuro" : "Activar tema claro");
+  });
+  $("#menuToggle").addEventListener("click", () => {
+    const open = $(".main-nav").classList.toggle("open");
+    $("#menuToggle").setAttribute("aria-expanded", String(open));
+    $("#menuToggle").textContent = open ? "✕" : "☰";
+  });
+  $$(".main-nav a").forEach(link => link.addEventListener("click", () => {
+    $(".main-nav").classList.remove("open");
+    $("#menuToggle").setAttribute("aria-expanded", "false");
+    $("#menuToggle").textContent = "☰";
+  }));
+
+  // Botón volver arriba, si está presente.
+  const backTop = $("#backTop");
+  if (backTop) backTop.addEventListener("click", () => window.scrollTo({top: 0, behavior: "smooth"}));
+
+  renderQuestions();
+  showTopic(0);
+  updateProgress();
+  updateSimulator();
+});
+
+  </script>
+</body>
+</html>
